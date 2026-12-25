@@ -1,0 +1,9 @@
+/node_modules/
+/dist/
+/graphify-out/
+/.original/
+.env
+.env.*
+*.local
+*.log
+.DS_Store

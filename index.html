@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velora — Personal Finance & Transactions</title>
+  <meta name="description" content="Explore a personal finance dashboard with interactive sample transactions, budgets, and cash flow." />
+  <link rel="icon" type="image/svg+xml" href="./src/assets/velora.svg" />
+</head>
+<body class="h-screen overflow-hidden flex flex-col">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobileSidebarBackdrop" class="fixed inset-0 bg-slate-900/35 backdrop-blur-[2px] z-40 hidden lg:hidden transition-opacity"></div>
+
+  <!-- Mobile Slide-Over Sidebar Drawer -->
+  <aside id="mobileSidebar" class="fixed inset-y-0 left-0 w-64 bg-white shadow-2xl z-50 transform -translate-x-full transition-transform duration-200 ease-out lg:hidden flex flex-col border-r border-slate-200">
+    <div class="flex items-center justify-between px-4 py-4 border-b border-slate-100">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-emerald-600 flex items-center justify-center shadow-brand-glow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18V10.5C5 6.91 8.13 4 12 4C15.87 4 19 6.91 19 10.5V18" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M9.5 18V12.5C9.5 11.12 10.62 10 12 10C13.38 10 14.5 11.12 14.5 12.5V18" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="font-bold text-slate-900 tracking-tight text-base">Velora</span>
+      </div>
+      <button id="closeMobileSidebarBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="Close navigation">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <nav id="mobileNavList" class="flex-1 overflow-y-auto p-3 space-y-1"></nav>
+    <div class="p-3 border-t border-slate-100 flex items-center gap-2.5">
+      <img src="./src/assets/adrian.webp" alt="Adrian Mercer" class="w-8 h-8 rounded-full object-cover ring-2 ring-emerald-100" />
+      <div class="min-w-0">
+        <p class="text-xs font-semibold text-slate-800 truncate">Adrian Mercer</p>
+        <p class="text-[11px] text-slate-400 truncate">Personal · 9 accounts</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Desktop Application Shell (exact 1:1 outer padding & floating rail aesthetic) -->
+  <div class="flex-1 flex h-screen overflow-hidden p-2.5 sm:p-3.5 gap-3 sm:gap-3.5 max-w-[1680px] w-full mx-auto">
+
+    <!-- Left Slim Floating Icon Rail Sidebar (Desktop) -->
+    <aside id="desktopRail" class="hidden lg:flex flex-col items-center w-[58px] shrink-0 bg-white rounded-2xl shadow-rail py-3.5 justify-between select-none z-30">
+      <div class="flex flex-col items-center gap-1.5 w-full overflow-y-auto px-1.5">
+        <!-- Brand Mark (Custom Geometric Emerald Arch Logo) -->
+        <button type="button" data-nav="overview" class="mb-3 w-9 h-9 rounded-xl bg-emerald-600 hover:bg-emerald-700 flex items-center justify-center shadow-brand-glow transition-all" title="Velora Home">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 18.5V10.5C5 6.91 8.13 4 12 4C15.87 4 19 6.91 19 10.5V18.5" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M9.5 18.5V12.5C9.5 11.12 10.62 10 12 10C13.38 10 14.5 11.12 14.5 12.5V18.5" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <!-- Primary Navigation Icons (9 items matching screenshot rhythm) -->
+        <div id="desktopNavItems" class="flex flex-col items-center gap-1 w-full"></div>
+      </div>
+
+      <!-- Bottom Utility Icons -->
+      <div class="flex flex-col items-center gap-2 pt-3 border-t border-slate-100 w-full px-1.5">
+        <button type="button" data-nav="transfers" class="nav-rail-btn w-8 h-8 rounded-full overflow-hidden ring-2 ring-transparent hover:ring-emerald-200 transition-all" title="Quick Contacts">
+          <img src="./src/assets/adrian.webp" alt="Profile shortcut" class="w-full h-full object-cover" />
+          <span class="rail-tooltip">Workspace Profile</span>
+        </button>
+        <button type="button" data-nav="settings" class="nav-rail-btn w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-all" id="railBtn-settings">
+          <i data-lucide="settings" class="w-[18px] h-[18px]"></i>
+          <span class="rail-tooltip">Settings</span>
+        </button>
+        <button type="button" data-nav="help" class="nav-rail-btn w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-all" id="railBtn-help">
+          <i data-lucide="help-circle" class="w-[18px] h-[18px]"></i>
+          <span class="rail-tooltip">Help & Shortcuts</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Right Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+
+      <!-- Sticky Topbar Header (1:1 proportions & right-hand control cluster) -->
+      <header class="sticky top-0 z-30 flex items-center justify-between gap-3 px-1 sm:px-2 pb-3 pt-0.5 shrink-0 bg-[#F3F5F8]/95 backdrop-blur-sm">
+        <!-- Left: Mobile menu and page title -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="openMobileSidebarBtn" type="button" class="lg:hidden p-2 rounded-xl bg-white border border-slate-200/80 text-slate-600 hover:text-slate-900 shadow-sm" aria-label="Open menu">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+          <div class="min-w-0">
+            <h1 id="pageTitle" class="text-[20px] sm:text-[22px] font-bold tracking-tight text-slate-900 leading-tight truncate">Transactions</h1>
+            <div class="flex items-center gap-1.5">
+              <span class="shrink-0 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800">Demo data</span>
+              <p id="pageSubtitle" class="text-[11.5px] font-medium text-slate-400 leading-snug truncate">1,284 this year across 9 accounts</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Global Search, Ask Velora CTA, Notifications, Profile Dropdown -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <!-- Global Search Pill -->
+          <div class="relative hidden md:flex items-center">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 pointer-events-none"></i>
+            <input id="globalSearchInput" type="text" placeholder="Search" class="w-44 lg:w-56 pl-8 pr-11 py-1.5 text-[12.5px] bg-white border border-slate-200/90 rounded-full text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all shadow-sm" />
+            <kbd class="absolute right-2.5 text-[10px] font-medium text-slate-400 bg-slate-50 border border-slate-200/80 rounded px-1.5 py-0.5 pointer-events-none">⌘K</kbd>
+          </div>
+
+          <!-- Ask Velora AI Pill CTA -->
+          <button id="openAiBtn" type="button" class="ask-velora-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-white text-[12.5px] font-semibold shadow-brand-glow">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-100"></i>
+            <span class="hidden sm:inline">Ask Velora</span>
+            <span class="sm:hidden">AI</span>
+            <kbd class="hidden sm:inline-block ml-0.5 text-[10px] font-medium bg-white/20 text-white/95 rounded px-1.5 py-0.5">⌘J</kbd>
+          </button>
+
+          <!-- Notifications Bell Dropdown -->
+          <div class="relative" id="notifWrapper">
+            <button id="notifBtn" type="button" class="relative w-9 h-9 rounded-full bg-white border border-slate-200/90 flex items-center justify-center text-slate-500 hover:text-slate-800 hover:border-slate-300 shadow-sm transition-all" aria-label="Notifications">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span id="notifDot" class="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-amber-500 ring-2 ring-white"></span>
+            </button>
+
+            <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl border border-slate-200/90 shadow-xl z-50 overflow-hidden animate-modal">
+              <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-semibold text-slate-900">Notifications</span>
+                  <span id="notifUnreadBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700">3 new</span>
+                </div>
+                <button id="markAllReadBtn" type="button" class="text-[11px] font-medium text-emerald-600 hover:text-emerald-700">Mark all read</button>
+              </div>
+              <div id="notifList" class="max-h-72 overflow-y-auto divide-y divide-slate-100"></div>
+            </div>
+          </div>
+
+          <!-- User Profile Dropdown Pill -->
+          <div class="relative" id="profileWrapper">
+            <button id="profileBtn" type="button" class="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-white border border-slate-200/90 hover:border-slate-300 shadow-sm transition-all">
+              <img src="./src/assets/adrian.webp" alt="Adrian Mercer" class="w-7 h-7 rounded-full object-cover ring-1 ring-slate-200" />
+              <div class="hidden sm:block text-left leading-tight">
+                <p class="text-[12px] font-semibold text-slate-800">Adrian Mercer</p>
+                <p id="profileAccountsLabel" class="text-[10px] text-slate-400">Personal · 9 accounts</p>
+              </div>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 hidden sm:block"></i>
+            </button>
+
+            <div id="profileDropdown" class="hidden absolute right-0 mt-2 w-60 bg-white rounded-2xl border border-slate-200/90 shadow-xl z-50 py-1.5 animate-modal">
+              <div class="px-3.5 py-2.5 border-b border-slate-100">
+                <p class="text-xs font-semibold text-slate-900">Adrian Mercer</p>
+                <p class="text-[11px] text-slate-400">adrian.mercer@velora.example</p>
+              </div>
+              <button type="button" data-nav="accounts" class="profile-menu-item w-full flex items-center gap-2.5 px-3.5 py-2 text-xs text-slate-700 hover:bg-slate-50">
+                <i data-lucide="landmark" class="w-3.5 h-3.5 text-slate-400"></i> Connected Accounts
+              </button>
+              <button type="button" data-nav="settings" class="profile-menu-item w-full flex items-center gap-2.5 px-3.5 py-2 text-xs text-slate-700 hover:bg-slate-50">
+                <i data-lucide="sliders" class="w-3.5 h-3.5 text-slate-400"></i> Workspace Settings
+              </button>
+              <button type="button" id="exportAllJsonBtn" class="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs text-slate-700 hover:bg-slate-50">
+                <i data-lucide="download" class="w-3.5 h-3.5 text-slate-400"></i> Export Full Backup (JSON)
+              </button>
+              <div class="my-1 border-t border-slate-100"></div>
+              <button type="button" id="resetDefaultDataBtn" class="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs text-rose-600 hover:bg-rose-50 font-medium">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Default Data
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Independent Scroll Content Viewport -->
+      <main id="mainContent" class="flex-1 overflow-y-auto min-h-0 pr-0.5 pb-4"><noscript>Enable JavaScript to use the Velora demo.</noscript></main>
+    </div>
+  </div>
+
+  <!-- Global Modal Container (CRUD Forms, Split Modal, Receipt Viewer, Confirm Delete) -->
+  <div id="modalBackdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+    <div id="modalCard" class="bg-white rounded-2xl border border-slate-200/80 shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden animate-modal">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 shrink-0">
+        <h3 id="modalTitle" class="text-[15px] font-bold text-slate-900">Modal</h3>
+        <button id="closeModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="p-5 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- Ask Velora AI Slide-Over Drawer -->
+  <div id="aiDrawerBackdrop" class="fixed inset-0 bg-slate-900/30 backdrop-blur-[2px] z-50 hidden">
+    <div id="aiDrawerPanel" class="fixed inset-y-3 right-3 w-[calc(100%-24px)] max-w-md bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden animate-modal">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-gradient-to-r from-emerald-50/80 to-teal-50/50">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-brand-glow">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Ask Velora</h3>
+            <p class="text-[11px] text-slate-500">Rule-based insights from the sample ledger</p>
+          </div>
+        </div>
+        <button id="closeAiDrawerBtn" type="button" aria-label="Close Ask Velora" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-white/80">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="aiChatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/40"></div>
+      <div class="px-4 py-2.5 border-t border-slate-100 bg-white">
+        <div class="flex flex-wrap gap-1.5 mb-2.5">
+          <button type="button" class="ai-prompt-chip text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors" data-prompt="Analyze my grocery spending this month">Grocery trend</button>
+          <button type="button" class="ai-prompt-chip text-[11px] font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-100 transition-colors" data-prompt="Check for possible duplicate or pending charges">Check duplicates</button>
+          <button type="button" class="ai-prompt-chip text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-prompt="Summarize my net cash flow and savings rate">Cash flow summary</button>
+        </div>
+        <form id="aiChatForm" class="flex items-center gap-2">
+          <input id="aiChatInput" type="text" placeholder="Ask about spending, budgets, or accounts..." class="flex-1 text-xs px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-emerald-500 focus:bg-white transition-all" />
+          <button type="submit" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

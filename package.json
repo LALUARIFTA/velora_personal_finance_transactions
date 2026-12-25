@@ -1,0 +1,24 @@
+{
+  "name": "velora-personal-finance-transactions",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/instrument-serif": "5.3.1",
+    "@fontsource/inter": "5.3.2",
+    "chart.js": "4.4.1",
+    "lucide": "0.460.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17",
+    "vite": "8.4.6"
+  }
+}
