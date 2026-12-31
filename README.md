@@ -1,5 +1,7 @@
 # Velora — Personal Finance & Transactions
 
+Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA)
+
 A reusable, frontend-only personal finance dashboard. Velora runs with sample data and requires no account, backend, or API key.
 
 **[Open the live demo ↗](https://laluarifta.github.io/velora_personal_finance_transactions/)**
